@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ===================== SEO BÁSICO ===================== -->
+  <title>Julieth Rojas | Backend Developer Java (en formación)</title>
+  <meta name="description" content="Portafolio de Julieth Tatiana Rojas Hurtado, Backend Developer Java en formación desde Colombia. APIs REST con Java 21, Spring Boot 3, Spring Security + JWT, JPA/Hibernate, MySQL y Swagger." />
+  <meta name="author" content="Julieth Tatiana Rojas Hurtado" />
+  <meta name="keywords" content="Backend Developer, Java, Spring Boot, JWT, MySQL, API REST, Junior, Colombia, portafolio" />
+  <meta name="theme-color" content="#7A1131" />
+
+  <!-- Open Graph: así se ve el enlace al compartirlo en LinkedIn, WhatsApp, etc. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Julieth Rojas | Backend Developer Java" />
+  <meta property="og:description" content="APIs REST con Java 21 y Spring Boot: seguras, rápidas y bien documentadas. 🏁" />
+  <meta property="og:url" content="https://juliethrojas755-beep.github.io/" />
+  <meta property="og:image" content="https://juliethrojas755-beep.github.io/img/portada-redes.jpg" />
+  <meta property="og:locale" content="es_CO" />
+
+  <!-- Favicon: emblema JR (SVG incrustado) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2 L38 20 L20 38 L2 20 Z' fill='%237A1131' stroke='%23D9C3A5' stroke-width='2.5'/%3E%3Ctext x='20' y='24.5' text-anchor='middle' font-family='Georgia' font-weight='700' font-size='12' fill='%23F7F1EA'%3EJR%3C/text%3E%3C/svg%3E" />
+
+  <!-- ===================== FUENTES E ÍCONOS (CDN) ===================== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Orbitron:wght@600;800&family=Pinyon+Script&family=Playfair+Display:wght@500;600;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" />
+
+  <!-- Aplica el tema guardado ANTES de pintar la página (evita el parpadeo de colores) -->
+  <script>
+    (function () {
+      var tema = null;
+      try { tema = localStorage.getItem('tema'); } catch (e) {}
+      document.documentElement.setAttribute('data-theme', tema === 'dark' ? 'dark' : 'light');
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+
+  <style>
+    /* =========================================================
+       1. VARIABLES: PALETA VINO EDITORIAL
+       ========================================================= */
+    :root {
+      --vino: #7A1131;
+      --vino-medio: #9B1B42;
+      --vino-oscuro: #4A0A1E;
+      --vino-brillo: #C4405F;     /* vino más luminoso para fondos oscuros */
+      --rosa-polvo: #E9D3D6;
+      --crema: #F7F1EA;
+      --carbon: #1C1417;
+      --champagne: #D9C3A5;
+
+      /* Tema claro (por defecto) */
+      --bg: var(--crema);
+      --surface: #FFFDFB;
+      --text: var(--carbon);
+      --text-soft: #5A4A50;
+      --accent-text: var(--vino);
+      --border: rgba(122, 17, 49, .16);
+      --shadow: 0 18px 44px rgba(74, 10, 30, .12);
+      --header-bg: rgba(247, 241, 234, .86);
+      --asfalto: #2B2427;
+
+      /* Tipografías */
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-script: 'Pinyon Script', 'Snell Roundhand', cursive;
+      --font-texto: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+      --font-maquina: 'Courier Prime', 'Courier New', monospace;
+      --font-carrera: 'Orbitron', 'Segoe UI', sans-serif;
+
+      --ancho-max: 1180px;
+      --header-h: 72px;
+    }
+
+    /* Tema oscuro: "carrera nocturna" en vino */
+    [data-theme="dark"] {
+      --bg: #140C0F;
+      --surface: #1F1418;
+      --text: #F7F1EA;
+      --text-soft: #D6C6C9;
+      --accent-text: #E8A3B5;
+      --border: rgba(232, 163, 181, .2);
+      --shadow: 0 18px 44px rgba(0, 0, 0, .45);
+      --header-bg: rgba(20, 12, 15, .86);
+      --asfalto: #0B0708;
+    }
+
+    /* =========================================================
+       2. BASE
+       ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
+    body {
+      margin: 0; font-family: var(--font-texto); font-size: 1rem; line-height: 1.7;
+      color: var(--text); background: var(--bg); overflow-x: clip;
+      transition: background-color .4s ease, color .4s ease;
+    }
+    body.cargando { overflow: hidden; }
+    img, svg { max-width: 100%; display: block; }
+    a { color: inherit; }
+    h1, h2, h3 { margin: 0; line-height: 1.05; font-weight: 600; }
+    p { margin: 0 0 1rem; }
+    ul, ol { margin: 0; padding: 0; list-style: none; }
+    .contenedor { width: min(100% - 2.5rem, var(--ancho-max)); margin-inline: auto; }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+    .saltar {
+      position: fixed; top: -100px; left: 1rem; z-index: 1000;
+      background: var(--carbon); color: #fff; padding: .7rem 1.1rem; border-radius: 10px;
+      font-weight: 600; text-decoration: none;
+    }
+    .saltar:focus { top: 1rem; }
+    :focus-visible { outline: 3px solid var(--vino-brillo); outline-offset: 3px; border-radius: 6px; }
+
+    /* Títulos editoriales: mayúsculas con serifa + palabras en cursiva caligráfica */
+    .serif { font-family: var(--font-serif); text-transform: uppercase; letter-spacing: .02em; }
+    .script { font-family: var(--font-script); font-weight: 400; text-transform: none; letter-spacing: 0; }
+    .titulo-ed { font-family: var(--font-serif); font-weight: 600; text-transform: uppercase; color: var(--accent-text); font-size: clamp(2.2rem, 6vw, 4.6rem); }
+    .titulo-ed .script { font-size: 1.25em; line-height: .8; }
+    .etiqueta {
+      display: inline-block; font-family: var(--font-carrera); font-size: .68rem; font-weight: 600;
+      letter-spacing: .26em; text-transform: uppercase; color: var(--accent-text);
+    }
+
+    /* =========================================================
+       3. BOTONES
+       ========================================================= */
+    .btn {
+      position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+      padding: .9rem 1.6rem; border-radius: 999px;
+      font-family: var(--font-texto); font-weight: 600; font-size: .98rem;
+      text-decoration: none; cursor: pointer; border: 1.5px solid transparent; overflow: hidden;
+      transition: transform .25s ease, box-shadow .3s ease, background-color .3s ease, color .3s ease;
+    }
+    .btn::after { /* destello que cruza al pasar el mouse */
+      content: ''; position: absolute; top: 0; left: -75%; width: 50%; height: 100%;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .45), transparent);
+      transform: skewX(-20deg); transition: left .6s ease; pointer-events: none;
+    }
+    .btn:hover::after, .btn:focus-visible::after { left: 130%; }
+    .btn:hover, .btn:focus-visible { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(122, 17, 49, .35); }
+    .btn-vino { background: var(--vino); color: #fff; }
+    .btn-vino:hover { background: var(--vino-oscuro); }
+    .btn-linea { background: transparent; color: var(--accent-text); border-color: currentColor; }
+    .btn-claro { background: var(--crema); color: var(--vino); }
+    .btn-fantasma { background: transparent; color: var(--crema); border-color: rgba(247, 241, 234, .5); }
+    .btn-fantasma:hover { background: rgba(247, 241, 234, .1); }
+
+    /* =========================================================
+       4. INTRO: FIRMA DIBUJADA + ESCENA 3D CON TARJETAS FLOTANTES
+       ========================================================= */
+    .firma { display: none; }
+    .js .firma {
+      position: fixed; inset: 0; z-index: 900;
+      display: grid; place-items: center; align-content: center; gap: 1.4rem;
+      background: #120A0D; transition: opacity .8s ease, visibility .8s ease;
+    }
+    .firma.oculto { opacity: 0; visibility: hidden; }
+    .firma svg { width: min(62vw, 300px); overflow: visible; }
+    .firma path {
+      fill: none; stroke: var(--vino-brillo); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round;
+      filter: drop-shadow(0 0 8px rgba(196, 64, 95, .55));
+    }
+    .firma__texto { margin: 0; font-family: var(--font-maquina); font-size: .8rem; letter-spacing: .32em; color: #E7DCDC; opacity: 0; transition: opacity .6s ease; }
+    .firma__texto.visible { opacity: 1; }
+    .firma__saltar {
+      position: absolute; bottom: 1.5rem; right: 1.5rem; background: transparent; color: #E7DCDC;
+      border: 1px solid rgba(255, 255, 255, .25); padding: .45rem 1rem; border-radius: 999px; font: inherit; font-size: .85rem; cursor: pointer;
+    }
+    .firma__saltar:hover { background: rgba(196, 64, 95, .2); }
+
+    .intro { --ip: 0; position: relative; height: 300vh; background: #120A0D; color: #F4EDED; }
+    .intro__fija {
+      position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; perspective: 1100px;
+      background: radial-gradient(70% 60% at 50% 45%, #2A1219 0%, #120A0D 70%);
+    }
+    .intro__escena {
+      --mx: 0; --my: 0; position: absolute; inset: 0; transform-style: preserve-3d;
+      transform: translateZ(calc(var(--ip) * 650px)) rotateX(calc(var(--my) * -5deg)) rotateY(calc(var(--mx) * 7deg));
+      transition: transform .3s ease-out;
+    }
+    .c3d {
+      position: absolute; left: var(--x); top: var(--y); width: clamp(96px, var(--w), 250px);
+      transform: translate(-50%, -50%) translateZ(var(--z)) rotateY(var(--ry, 0deg)) rotateZ(var(--rz, 0deg));
+      opacity: 0; translate: 0 0 -700px;
+      transition: opacity 1.2s ease var(--ap, 0s), translate 1.8s cubic-bezier(.16, 1, .3, 1) var(--ap, 0s);
+    }
+    body.escena-lista .c3d { opacity: 1; translate: 0 0 0; }
+    .c3d__in {
+      border-radius: 12px; overflow: hidden; box-shadow: 0 24px 50px rgba(0, 0, 0, .6);
+      animation: flotar var(--d, 7s) ease-in-out var(--dl, 0s) infinite alternate;
+      font-size: clamp(.5rem, .75vw, .78rem); line-height: 1.5;
+    }
+    .c3d.lejos .c3d__in { filter: blur(1.4px) brightness(.7); }
+    @keyframes flotar { from { transform: translate3d(0, -10px, 0) rotate(-1deg); } to { transform: translate3d(0, 12px, 0) rotate(1.2deg); } }
+
+    .t-codigo { background: #1C1417; color: #EDE4E6; padding: .9em 1em; font-family: var(--font-maquina); white-space: pre; }
+    .t-codigo .k { color: #E8A3B5; } .t-codigo .a { color: #D9C3A5; } .t-codigo .s { color: #C9B8BC; font-style: italic; }
+    .t-codigo .barra { display: flex; gap: .35em; margin-bottom: .7em; }
+    .t-codigo .barra i { width: .6em; height: .6em; border-radius: 50%; background: #4A3A40; }
+    .t-codigo .barra i:first-child { background: var(--vino-brillo); }
+    .t-terminal { background: #0B0708; color: #D6C6C9; padding: .9em 1em; font-family: var(--font-maquina); }
+    .t-terminal .ok { color: #4ADE80; font-weight: 700; }
+    .t-crema { background: #F6EFE6; color: #1C1417; padding: 1em; font-family: var(--font-maquina); }
+    .t-crema .jwt1 { color: #9B1B42; } .t-crema .jwt2 { color: #7C3AED; } .t-crema .jwt3 { color: #0891B2; }
+    .t-crema b { display: block; font-size: .85em; letter-spacing: .14em; margin-bottom: .5em; }
+    .t-blanca { background: #FFFFFF; color: #1C1417; padding: .9em 1em; }
+    .t-blanca table { width: 100%; border-collapse: collapse; font-family: var(--font-maquina); }
+    .t-blanca th { text-align: left; color: #9B1B42; border-bottom: 1px solid #E8DDE0; padding: .2em 0; }
+    .t-blanca td { padding: .2em 0; border-bottom: 1px dashed #E8DDE0; }
+    .t-vinocard { background: linear-gradient(150deg, #B23A5A, #5E0E26); color: #fff; padding: 1.1em; text-align: center; }
+    .t-vinocard i { font-size: 2.4em; display: block; margin-bottom: .3em; }
+    .t-vinocard strong { font-family: var(--font-serif); font-size: 1.3em; display: block; }
+    .t-oscura { background: #3A0817; color: #E9D3D6; padding: 1em; font-family: var(--font-maquina); }
+    .t-oscura .estado { color: #4ADE80; font-weight: 700; font-size: 1.5em; display: block; }
+    .t-icono { background: #FFFFFF; color: #1C1417; padding: 1em; text-align: center; font-weight: 700; }
+    .t-icono i { font-size: 3em; display: block; margin-bottom: .2em; color: #9B1B42; }
+    .t-auto { background: #1C1417; padding: .8em .8em .6em; color: #fff; font-family: var(--font-carrera); font-size: .9em; letter-spacing: .12em; text-align: center; }
+    .t-auto svg { width: 100%; margin-bottom: .3em; }
+    .t-bandera { aspect-ratio: 1; background: conic-gradient(#9B1B42 25%, #F7F1EA 0 50%, #9B1B42 0 75%, #F7F1EA 0) 0 0 / 25% 25%; }
+    .t-nota { background: #E9D3D6; color: #1C1417; padding: 1em; font-family: var(--font-maquina); font-weight: 700; }
+
+    .intro__titulo {
+      position: absolute; left: 50%; top: 50%; z-index: 5; width: min(92vw, 900px); margin: 0;
+      transform: translate(-50%, -50%); text-align: center;
+      font-family: var(--font-maquina); font-weight: 700; font-size: clamp(1.35rem, 3.8vw, 2.8rem);
+      line-height: 1.3; letter-spacing: .03em; color: #F4EDED; text-shadow: 0 2px 24px rgba(0, 0, 0, .9); pointer-events: none;
+    }
+    .intro__titulo em { font-style: italic; font-weight: 400; color: #E8A3B5; }
+    .intro__titulo--1 { opacity: calc(1 - var(--ip) * 5); }
+    .intro__titulo--2 { opacity: min(calc((var(--ip) - .2) * 6), 1); filter: blur(calc(max(0, .34 - var(--ip)) * 30px)); }
+    .cursor-maquina { display: inline-block; width: .55em; height: 1.05em; margin-left: .08em; vertical-align: -.15em; background: var(--vino-brillo); animation: parpadeo .9s steps(1) infinite; }
+    @keyframes parpadeo { 50% { opacity: 0; } }
+    .intro__emblema { position: absolute; top: 1.4rem; left: 50%; transform: translateX(-50%); width: 38px; z-index: 6; }
+    .intro__esquina { position: absolute; bottom: 1.6rem; z-index: 6; margin: 0; font-family: var(--font-maquina); font-size: .72rem; letter-spacing: .2em; line-height: 1.6; color: #B9AEAE; }
+    .intro__esquina--izq { left: 1.6rem; }
+    .intro__esquina--der { right: 1.6rem; display: flex; align-items: center; gap: .7rem; }
+    .intro__esquina--der::after { content: ''; width: 1px; height: 38px; background: linear-gradient(var(--vino-brillo), transparent); animation: bajar 1.6s ease-in-out infinite; }
+    @keyframes bajar { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+    /* =========================================================
+       5. ENCABEZADO Y BARRA DE PROGRESO (mini pista)
+       ========================================================= */
+    .header {
+      position: fixed; inset: 0 0 auto 0; z-index: 100;
+      background: var(--header-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color .4s ease, transform .7s cubic-bezier(.16, 1, .3, 1), border-color .4s ease;
+    }
+    .js .header { transform: translateY(-110%); }
+    body.nav-visible .header { transform: none; }
+    body.en-intro .header { background: rgba(18, 10, 13, .55); border-color: rgba(255, 255, 255, .08); }
+    body.en-intro .logo, body.en-intro .icono-btn { color: #F4EDED; }
+    body.en-intro .icono-btn { border-color: rgba(255, 255, 255, .18); }
+    body.en-intro .nav__links a { color: #D9CFCF; }
+    body.en-intro .nav__links a:hover { color: #fff; background: rgba(196, 64, 95, .25); }
+
+    .nav { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .logo { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; font-family: var(--font-serif); font-weight: 700; font-size: 1.2rem; letter-spacing: .04em; }
+    .logo__emblema { width: 34px; height: 34px; }
+    .logo small { font-family: var(--font-script); font-size: 1.35rem; font-weight: 400; color: var(--accent-text); letter-spacing: 0; }
+    body.en-intro .logo small { color: #E8A3B5; }
+    .nav__links { display: flex; align-items: center; gap: .2rem; }
+    .nav__links a {
+      display: block; padding: .5rem .85rem; border-radius: 999px; font-size: .9rem; font-weight: 500;
+      text-decoration: none; color: var(--text-soft); transition: color .2s ease, background-color .2s ease;
+    }
+    .nav__links a:hover, .nav__links a.activo { color: var(--accent-text); background: rgba(122, 17, 49, .08); }
+    .nav__acciones { display: flex; align-items: center; gap: .5rem; }
+    .icono-btn {
+      width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+      background: transparent; color: var(--text); border: 1px solid var(--border); font-size: 1rem; cursor: pointer;
+      text-decoration: none; transition: box-shadow .3s ease, color .2s ease;
+    }
+    .icono-btn:hover { color: var(--accent-text); box-shadow: 0 0 0 4px rgba(122, 17, 49, .1); }
+    .nav__toggle { display: none; }
+
+    .pista-progreso { position: relative; height: 6px; background: var(--asfalto); }
+    .pista-progreso__estela { position: absolute; inset: 0 auto 0 0; width: calc(var(--p, 0) * 100%); background: linear-gradient(90deg, rgba(196, 64, 95, 0), var(--vino-brillo)); }
+    .pista-progreso__meta { position: absolute; right: 0; top: 0; bottom: 0; width: 12px; background: conic-gradient(#fff 25%, var(--carbon) 0 50%, #fff 0 75%, var(--carbon) 0) 0 0 / 6px 6px; }
+    .pista-progreso__auto { position: absolute; top: -8px; width: 44px; height: 15px; left: calc((100% - 44px) * var(--p, 0)); filter: drop-shadow(0 0 5px rgba(196, 64, 95, .7)); }
+
+    /* =========================================================
+       6. SECCIONES Y ANIMACIONES DE APARICIÓN
+       ========================================================= */
+    .seccion { position: relative; padding: clamp(5rem, 10vw, 8rem) 0; background: var(--bg); }
+    .js .revelar {
+      opacity: 0; transform: translateY(44px); filter: blur(8px);
+      transition: opacity .9s ease, transform 1.1s cubic-bezier(.16, 1, .3, 1), filter .9s ease;
+      transition-delay: var(--retraso, 0s);
+    }
+    .js .revelar.visible { opacity: 1; transform: none; filter: none; }
+    /* Telón: el bloque se descubre de abajo hacia arriba */
+    .js .telon { clip-path: inset(100% 0 0 0 round 18px); transition: clip-path 1.2s cubic-bezier(.7, 0, .2, 1); transition-delay: var(--retraso, 0s); }
+    .js .telon.visible { clip-path: inset(0 0 0 0 round 18px); }
+    /* Desenfoque que se aclara (mockups de proyectos) */
+    .js .enfocar { opacity: .35; filter: blur(16px); transform: scale(.95); transition: opacity 1.1s ease, filter 1.2s ease, transform 1.2s cubic-bezier(.16, 1, .3, 1); transition-delay: var(--retraso, 0s); }
+    .js .enfocar.visible { opacity: 1; filter: none; transform: none; }
+
+    /* =========================================================
+       7. PORTADA (queda fija y la franja vino sube encima)
+       ========================================================= */
+    .pila { position: relative; z-index: 2; margin-top: -100vh; }
+    .portada {
+      position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden;
+      border-radius: 32px 32px 0 0; box-shadow: 0 -40px 60px -30px rgba(0, 0, 0, .6);
+      background: radial-gradient(60% 55% at 50% 60%, #F1E1E1 0%, var(--crema) 70%);
+    }
+    [data-theme="dark"] .portada { background: radial-gradient(60% 55% at 50% 60%, #2A1219 0%, #140C0F 70%); }
+
+    .portada__nombre {
+      position: absolute; left: 50%; top: 18%; transform: translateX(-50%);
+      margin: 0; width: 100%; text-align: center; color: var(--vino); line-height: .9;
+      font-family: var(--font-script); font-weight: 400; font-size: clamp(5.2rem, 19vw, 17rem);
+      white-space: nowrap;
+    }
+    [data-theme="dark"] .portada__nombre { color: var(--vino-brillo); }
+    .portada__nombre .apellido {
+      position: absolute; left: 50%; top: -1.1em; transform: translateX(-50%); z-index: 3;
+      font-family: var(--font-serif); font-size: clamp(.72rem, 1.5vw, 1.15rem); font-weight: 600; letter-spacing: .5em;
+      text-transform: uppercase; color: var(--text); white-space: nowrap; padding-left: .5em;
+    }
+    .portada__foto {
+      position: absolute; left: 50%; bottom: 0; z-index: 2; transform: translateX(-50%);
+      height: min(80%, 760px); width: auto; max-width: none;
+      /* El borde inferior (escritorio) se funde con el fondo */
+      -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 96%);
+      mask-image: linear-gradient(to bottom, #000 70%, transparent 96%);
+    }
+    .portada__lado {
+      position: absolute; z-index: 3; top: 40%; font-family: var(--font-serif); font-size: .82rem; font-weight: 600;
+      letter-spacing: .3em; text-transform: uppercase; color: var(--text-soft); line-height: 1.8;
+    }
+    .portada__lado--izq { left: clamp(1.2rem, 5vw, 4rem); }
+    .portada__lado--der { right: clamp(1.2rem, 5vw, 4rem); text-align: right; }
+    .portada__lado b { display: block; font-family: var(--font-carrera); font-size: 1.6rem; letter-spacing: .05em; color: var(--accent-text); }
+    .portada__pie {
+      position: absolute; z-index: 4; left: 50%; bottom: clamp(1.2rem, 4vh, 2.4rem); transform: translateX(-50%);
+      display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; width: 100%; padding: 0 1rem;
+    }
+    .pildora {
+      display: inline-flex; align-items: center; gap: .5rem; padding: .35rem .9rem; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border); font-size: .82rem; font-weight: 600; color: var(--text-soft);
+    }
+    .punto-vivo { width: 8px; height: 8px; border-radius: 50%; background: #22C55E; animation: latido 1.8s infinite; }
+    @keyframes latido { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, .6); } 70%, 100% { box-shadow: 0 0 0 9px rgba(34, 197, 94, 0); } }
+    .portada__pie .pildora { flex: 0 0 auto; white-space: nowrap; }
+
+    /* Entrada de la portada: el auto cruza y revela el nombre */
+    .js .portada:not(.en-pista) .portada__nombre { clip-path: inset(0 100% 0 0); }
+    .portada.en-pista .portada__nombre { animation: revelar 1.2s .25s cubic-bezier(.5, 0, .3, 1) both; }
+    @keyframes revelar { from { clip-path: inset(-20% 100% -40% 0); } to { clip-path: inset(-20% 0 -40% 0); } }
+    .js .portada:not(.en-pista) .portada__foto { opacity: 0; transform: translate(-50%, 60px); }
+    .portada__foto { transition: opacity 1.2s ease .5s, transform 1.4s cubic-bezier(.16, 1, .3, 1) .5s; }
+    .js .portada:not(.en-pista) .portada__lado, .js .portada:not(.en-pista) .portada__pie { opacity: 0; }
+    .portada__lado, .portada__pie { transition: opacity 1s ease 1.1s; }
+    .auto-intro {
+      position: absolute; left: 0; top: 34%; z-index: 5; width: clamp(140px, 18vw, 220px);
+      opacity: 0; pointer-events: none; transform: translate(-60vw, -50%);
+    }
+    .auto-intro::before {
+      content: ''; position: absolute; right: 80%; top: 58%; width: 60vw; height: 7px; border-radius: 99px;
+      background: linear-gradient(90deg, rgba(196, 64, 95, 0), var(--vino-brillo) 85%, #fff);
+      box-shadow: 0 0 16px var(--vino-brillo);
+    }
+    .portada.en-pista .auto-intro { animation: cruzar 1.7s cubic-bezier(.55, .05, .4, 1) both; }
+    @keyframes cruzar { 0% { transform: translate(-60vw, -50%); opacity: 1; } 88% { opacity: 1; } 100% { transform: translate(110vw, -50%); opacity: 0; } }
+    .rueda-giro { transform-box: fill-box; transform-origin: center; animation: girar .45s linear infinite; }
+    @keyframes girar { to { transform: rotate(360deg); } }
+
+    /* =========================================================
+       8. FRANJA VINO (manifiesto) — sube y tapa la portada
+       ========================================================= */
+    .manifiesto {
+      --mp: 0; position: relative; z-index: 3; min-height: 100vh;
+      padding: clamp(5rem, 10vw, 7.5rem) 0 clamp(4rem, 8vw, 6rem);
+      background: linear-gradient(170deg, var(--vino-medio) 0%, var(--vino) 45%, var(--vino-oscuro) 100%);
+      color: var(--crema); border-radius: 32px 32px 0 0; box-shadow: 0 -40px 60px -30px rgba(0, 0, 0, .55);
+      overflow: hidden;
+    }
+    .manifiesto__titulo {
+      text-align: center; font-family: var(--font-serif); font-weight: 600; text-transform: uppercase;
+      font-size: clamp(2.3rem, 7vw, 5.6rem); line-height: 1; margin-bottom: clamp(2.5rem, 6vw, 4rem);
+    }
+    .manifiesto__titulo .script { font-size: 1.3em; color: var(--rosa-polvo); display: inline-block; margin: 0 .05em; }
+    .manifiesto__titulo .linea { display: block; }
+    .manifiesto__fila { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
+    .tira {
+      display: flex; gap: 1rem; padding: 1rem; background: var(--crema); border-radius: 6px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, .35);
+      transform: translateX(calc((.5 - var(--mp)) * 14vw)) rotate(-1.5deg);
+    }
+    .tira > * { flex: 1; aspect-ratio: 3 / 4; border-radius: 4px; overflow: hidden; }
+    .tira__foto { background: var(--rosa-polvo); display: flex; align-items: flex-end; justify-content: center; }
+    .tira__foto img { width: 115%; max-width: none; }
+    .tira .t-codigo, .tira .t-terminal { font-size: clamp(.45rem, .9vw, .7rem); display: flex; flex-direction: column; justify-content: center; }
+    .tira .t-auto { display: flex; flex-direction: column; justify-content: center; font-size: clamp(.5rem, .9vw, .72rem); }
+    .manifiesto__texto p { font-size: 1.06rem; color: #F1E2E5; }
+    .manifiesto__texto .firma-txt { font-family: var(--font-script); font-size: 2.4rem; color: var(--rosa-polvo); margin: .2rem 0 0; line-height: 1; }
+    .manifiesto__texto .etiqueta { color: var(--champagne); margin-bottom: 1rem; }
+
+    /* =========================================================
+       9. CONOCE A JULIETH
+       ========================================================= */
+    .conoce__cabeza { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: end; margin-bottom: 3rem; }
+    .conoce__cabeza p { color: var(--text-soft); font-size: 1.05rem; margin: 0; }
+    .conoce__cabeza p strong { color: var(--text); }
+    .conoce__rol { display: block; margin-top: 1rem; }
+    .mosaico { display: grid; grid-template-columns: 1.15fr 1fr 1fr 1fr; gap: 1rem; min-height: 440px; }
+    .baldosa { border-radius: 18px; overflow: hidden; position: relative; padding: 1.5rem; display: flex; flex-direction: column; }
+    .baldosa--foto { background: linear-gradient(170deg, var(--vino-medio), var(--vino-oscuro)); padding: 0; justify-content: flex-end; }
+    .baldosa--foto img { width: 100%; object-fit: cover; object-position: top; }
+    .baldosa--ficha { background: var(--carbon); color: var(--crema); }
+    .baldosa--ficha dl { margin: auto 0 0; display: grid; gap: .75rem; }
+    .baldosa--ficha dt { font-family: var(--font-carrera); font-size: .6rem; letter-spacing: .22em; color: var(--champagne); }
+    .baldosa--ficha dd { margin: 0; font-size: .95rem; }
+    .baldosa__num { font-family: var(--font-carrera); font-weight: 800; font-size: 3.4rem; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px var(--champagne); }
+    .baldosa--rosa { background: var(--rosa-polvo); color: var(--carbon); justify-content: space-between; }
+    .baldosa--rosa .grande { font-family: var(--font-serif); font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 700; color: var(--vino); line-height: 1.05; }
+    .baldosa--rosa .script { font-size: 2.6rem; color: var(--vino); line-height: 1; }
+    .baldosa--auto { background: var(--asfalto); color: var(--crema); justify-content: space-between; }
+    .baldosa--auto::before, .baldosa--auto::after {
+      content: ''; position: absolute; left: 0; right: 0; height: 8px;
+      background: repeating-linear-gradient(90deg, var(--vino-brillo) 0 18px, var(--crema) 18px 36px);
+    }
+    .baldosa--auto::before { top: 0; } .baldosa--auto::after { bottom: 0; }
+    .baldosa--auto svg { width: 100%; animation: vibrar .22s ease-in-out infinite alternate; }
+    @keyframes vibrar { to { transform: translateY(-1.5px); } }
+    .baldosa--auto .serif { font-size: 1.4rem; font-weight: 700; }
+    .baldosa small { font-size: .82rem; opacity: .85; }
+
+    /* =========================================================
+       10. MI STACK (muro de tecnologías)
+       ========================================================= */
+    .centro { text-align: center; }
+    .centro > p { color: var(--text-soft); max-width: 560px; margin: 1rem auto 0; }
+    .muro { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; margin-top: 3.2rem; border-top: 1px solid var(--border); border-left: 1px solid var(--border); }
+    .muro li {
+      border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 1.8rem 1rem 1.4rem; text-align: center; transition: background-color .3s ease;
+    }
+    .muro li:hover { background: rgba(122, 17, 49, .05); }
+    .muro i { font-size: 2.6rem; color: var(--text); opacity: .8; transition: color .3s ease, transform .3s ease, opacity .3s ease; }
+    .muro li:hover i { color: var(--vino); opacity: 1; transform: scale(1.12) rotate(-4deg); }
+    [data-theme="dark"] .muro li:hover i { color: var(--accent-text); }
+    .muro h3 { font-family: var(--font-serif); font-size: 1.02rem; font-weight: 600; margin-top: .9rem; }
+    .muro span { display: block; margin-top: .35rem; font-family: var(--font-carrera); font-size: .56rem; letter-spacing: .2em; color: var(--accent-text); text-transform: uppercase; }
+    .leyenda { margin-top: 1.4rem; font-size: .88rem; color: var(--text-soft); }
+
+    /* =========================================================
+       11. TABLERO: LO QUE TRAIGO (foto + notas flotantes)
+       ========================================================= */
+    .tablero {
+      position: relative; margin-top: 3rem; min-height: 640px; border-radius: 28px; overflow: hidden;
+      background: radial-gradient(70% 70% at 50% 70%, #EADCDD 0%, #DCCACC 100%);
+    }
+    [data-theme="dark"] .tablero { background: radial-gradient(70% 70% at 50% 70%, #2B1A1F 0%, #1A1013 100%); }
+    .tablero__foto { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); height: 92%; width: auto; max-width: none; z-index: 1; -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 98%); mask-image: linear-gradient(to bottom, #000 72%, transparent 98%); }
+    .nota {
+      position: absolute; z-index: 2; width: min(250px, 30%);
+      left: var(--x); top: var(--y); transform: rotate(var(--r, 0deg));
+      background: var(--surface); color: var(--text); border-radius: 14px; padding: .9rem 1rem;
+      box-shadow: 0 16px 34px rgba(74, 10, 30, .18); font-size: .86rem; line-height: 1.5;
+      display: flex; gap: .7rem; align-items: flex-start; text-align: left;
+    }
+    .nota i { color: var(--vino); font-size: 1.1rem; margin-top: .15rem; }
+    [data-theme="dark"] .nota i { color: var(--accent-text); }
+    .nota strong { display: block; font-family: var(--font-serif); font-size: .95rem; }
+    .js .nota { opacity: 0; translate: var(--dx, 0) 30px; transition: opacity .9s ease var(--ap, 0s), translate 1.2s cubic-bezier(.16, 1, .3, 1) var(--ap, 0s); }
+    .js .tablero.visible .nota { opacity: 1; translate: 0 0; }
+    .nota__in { animation: flotar-suave var(--d, 6s) ease-in-out infinite alternate; display: contents; }
+    @keyframes flotar-suave { from { transform: translateY(-5px); } to { transform: translateY(6px); } }
+
+    /* =========================================================
+       12. PROYECTOS (mockups que pasan de borrosos a nítidos)
+       ========================================================= */
+    .proyecto { margin-top: clamp(3.5rem, 8vw, 6rem); }
+    .proyecto__cabeza { text-align: center; margin-bottom: 2.4rem; }
+    .proyecto__cabeza h3 { font-family: var(--font-serif); font-weight: 600; text-transform: uppercase; color: var(--accent-text); font-size: clamp(2rem, 5vw, 3.6rem); }
+    .proyecto__cabeza h3 .script { font-size: 1.2em; }
+    .vitrina { display: grid; grid-template-columns: 1.3fr .75fr 1fr; gap: 1.4rem; align-items: center; }
+
+    .navegador { background: #FFFFFF; color: #1C1417; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--border); }
+    .navegador__barra { display: flex; align-items: center; gap: .4rem; padding: .6rem .9rem; background: #F1E8EA; }
+    .navegador__barra i { width: 10px; height: 10px; border-radius: 50%; background: #D7C3C8; }
+    .navegador__barra i:first-child { background: var(--vino-brillo); }
+    .navegador__barra span { margin-left: .6rem; font-size: .72rem; color: #7A6A70; background: #fff; padding: .15rem .7rem; border-radius: 999px; }
+    .navegador__cuerpo { padding: 1rem; font-size: .78rem; }
+    .navegador__cuerpo h4 { margin: 0 0 .7rem; font-family: var(--font-serif); font-size: 1.05rem; }
+    .endpoint { display: flex; align-items: center; gap: .6rem; padding: .45rem .55rem; margin-bottom: .45rem; border-radius: 6px; font-family: var(--font-maquina); font-size: .78rem; }
+    .endpoint b { min-width: 58px; text-align: center; padding: .1rem .3rem; border-radius: 4px; color: #fff; font-family: var(--font-texto); font-size: .66rem; }
+    .get { background: #EBF3FB; } .get b { background: #61AFFE; }
+    .post { background: #E8F6F0; } .post b { background: #49CC90; }
+    .put { background: #FFF5EA; } .put b { background: #FCA130; }
+    .delete { background: #FDEBEB; } .delete b { background: #F93E3E; }
+
+    .telefono {
+      background: #1C1417; border-radius: 34px; padding: 12px; box-shadow: var(--shadow);
+      aspect-ratio: 9 / 18; display: flex; max-width: 230px; margin-inline: auto; width: 100%;
+    }
+    .telefono__pantalla { flex: 1; border-radius: 24px; background: #0B0708; color: #E9D3D6; padding: 1.4rem .9rem; font-family: var(--font-maquina); font-size: .72rem; position: relative; overflow: hidden; }
+    .telefono__pantalla::before { content: ''; position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 34%; height: 14px; border-radius: 99px; background: #1C1417; }
+    .telefono__pantalla .titulo-tel { font-family: var(--font-texto); font-weight: 600; color: #fff; margin: .8rem 0 .6rem; font-size: .8rem; }
+    .codigo-http { display: inline-block; padding: .1rem .5rem; border-radius: 4px; font-weight: 700; margin-bottom: .6rem; }
+    .c404, .c409 { background: #3A0817; color: #F28CA6; }
+    .c200 { background: #0F2A1A; color: #4ADE80; }
+    .json { white-space: pre-wrap; line-height: 1.55; }
+    .json .k { color: #E8A3B5; } .json .v { color: #D9C3A5; } .json .n { color: #93C5FD; }
+
+    .ficha-tec { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.3rem; box-shadow: var(--shadow); font-size: .9rem; }
+    .ficha-tec h4 { margin: 0 0 .9rem; font-family: var(--font-serif); font-size: 1.1rem; color: var(--accent-text); }
+    .ficha-tec li { padding: .45rem 0; border-bottom: 1px dashed var(--border); display: flex; justify-content: space-between; gap: .6rem; }
+    .ficha-tec li:last-child { border-bottom: 0; }
+    .ficha-tec li span { color: var(--text-soft); font-size: .82rem; text-align: right; }
+    .arquitectura { display: grid; gap: .55rem; text-align: center; font-size: .82rem; }
+    .arquitectura div { padding: .65rem; border-radius: 10px; border: 1px solid var(--border); background: rgba(122, 17, 49, .05); }
+    .arquitectura .flecha { border: 0; background: none; padding: 0; color: var(--text-soft); font-family: var(--font-maquina); font-size: .72rem; }
+
+    .proyecto__info { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; margin-top: 2.2rem; align-items: start; }
+    .proyecto__info p { color: var(--text-soft); margin-bottom: .8rem; }
+    .aporte { padding: .8rem 1rem; border-left: 3px solid var(--vino); border-radius: 0 10px 10px 0; background: rgba(122, 17, 49, .06); color: var(--text) !important; }
+    .etiquetas { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1.3rem; }
+    .etiquetas li { padding: .28rem .75rem; border-radius: 999px; font-size: .78rem; font-weight: 600; border: 1px solid var(--border); color: var(--accent-text); }
+    .gp { font-family: var(--font-carrera); font-size: .62rem; letter-spacing: .24em; color: var(--text-soft); display: block; margin-bottom: .6rem; }
+
+    /* =========================================================
+       13. MI RECORRIDO (línea que se llena con un mini auto)
+       ========================================================= */
+    .recorrido { --rp: 0; position: relative; max-width: 900px; margin: 3.5rem auto 0; }
+    .recorrido__linea { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; transform: translateX(-50%); background: var(--border); }
+    .recorrido__linea::before { content: ''; position: absolute; inset: 0 0 auto 0; height: calc(var(--rp) * 100%); background: var(--vino); }
+    .recorrido__auto { position: absolute; left: 50%; top: calc(var(--rp) * 100%); width: 56px; transform: translate(-50%, -50%) rotate(90deg); z-index: 2; filter: drop-shadow(0 4px 8px rgba(74, 10, 30, .3)); }
+    .paso { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; margin-bottom: 3.5rem; }
+    .paso:last-child { margin-bottom: 0; }
+    .paso__punto { position: absolute; left: 50%; top: 1.6rem; transform: translate(-50%, -50%); width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 3px solid var(--vino); z-index: 1; }
+    .paso__punto.meta { width: 26px; height: 26px; border-radius: 6px; border: 0; background: conic-gradient(var(--vino) 25%, var(--crema) 0 50%, var(--vino) 0 75%, var(--crema) 0) 0 0 / 50% 50%; }
+    .paso__tarjeta { padding: .4rem 0; }
+    .paso:nth-child(odd) .paso__tarjeta { grid-column: 1; text-align: right; }
+    .paso:nth-child(even) .paso__tarjeta { grid-column: 2; }
+    .paso__tarjeta h3 { font-family: var(--font-serif); font-size: 1.5rem; margin: .4rem 0 .3rem; }
+    .paso__tarjeta .script { font-size: 1.9rem; color: var(--accent-text); display: block; line-height: 1.1; }
+    .paso__tarjeta p { color: var(--text-soft); margin: .5rem 0 0; }
+
+    /* =========================================================
+       14. CONTACTO Y FOOTER
+       ========================================================= */
+    .contacto {
+      position: relative; padding: clamp(6rem, 12vw, 9rem) 0 0; text-align: center; color: var(--crema);
+      background: linear-gradient(170deg, var(--vino-medio) 0%, var(--vino) 40%, var(--vino-oscuro) 100%);
+      border-radius: 32px 32px 0 0; overflow: hidden;
+    }
+    .contacto__titulo { font-family: var(--font-serif); text-transform: uppercase; font-weight: 600; font-size: clamp(2.4rem, 7vw, 5.4rem); line-height: 1; }
+    .contacto__titulo .script { display: block; font-size: 1.35em; color: var(--rosa-polvo); }
+    .contacto p { max-width: 56ch; margin: 1.6rem auto 0; color: #F1E2E5; font-size: 1.06rem; }
+    .contacto__botones { display: flex; flex-wrap: wrap; justify-content: center; gap: .9rem; margin-top: 2.2rem; }
+    .footer { margin-top: clamp(4rem, 8vw, 6rem); background: rgba(0, 0, 0, .22); }
+    .footer__bandera { height: 14px; background: conic-gradient(var(--crema) 25%, var(--vino-oscuro) 0 50%, var(--crema) 0 75%, var(--vino-oscuro) 0) 0 0 / 14px 14px; opacity: .9; }
+    .footer__contenido { padding: 1.8rem 0 2.2rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+    .footer__contenido p { margin: 0; font-size: .92rem; }
+    .footer .icono-btn { color: var(--crema); border-color: rgba(247, 241, 234, .3); }
+    .footer__redes { display: flex; gap: .5rem; }
+
+    /* =========================================================
+       15. RESPONSIVE
+       ========================================================= */
+    @media (max-width: 980px) {
+      .manifiesto__fila, .conoce__cabeza, .proyecto__info { grid-template-columns: 1fr; }
+      .mosaico { grid-template-columns: 1fr 1fr; }
+      .baldosa { min-height: 280px; }
+      .vitrina { grid-template-columns: 1fr 1fr; }
+      .vitrina > :first-child { grid-column: span 2; }
+      .portada__lado { display: none; }
+    }
+    @media (max-width: 820px) {
+      .nav__toggle { display: grid; }
+      .nav__links {
+        position: absolute; top: calc(var(--header-h) + 12px); left: 1rem; right: 1rem;
+        flex-direction: column; align-items: stretch; gap: .2rem; padding: .8rem; border-radius: 18px;
+        background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow);
+        opacity: 0; visibility: hidden; transform: translateY(-10px); transition: opacity .25s ease, transform .25s ease, visibility .25s;
+      }
+      body.en-intro .nav__links { background: #1F1418; }
+      .nav__links.abierto { opacity: 1; visibility: visible; transform: none; }
+      .nav__links a { padding: .8rem 1rem; font-size: 1rem; }
+
+      /* Tablero: foto arriba y notas en lista */
+      .tablero { min-height: 0; padding: 1rem 1rem 0; display: flex; flex-direction: column; }
+      .tablero__foto { position: relative; left: auto; transform: none; height: auto; width: 80%; max-width: 380px; margin: 0 auto; order: 2; }
+      .tablero__notas { display: grid; gap: .7rem; order: 1; }
+      .nota { position: relative; left: auto; top: auto; width: 100%; transform: none; }
+
+      .recorrido__linea, .recorrido__auto { left: 14px; }
+      .paso { grid-template-columns: 1fr; gap: 0; padding-left: 48px; }
+      .paso__punto { left: 14px; }
+      .paso:nth-child(odd) .paso__tarjeta, .paso:nth-child(even) .paso__tarjeta { grid-column: 1; text-align: left; }
+    }
+    @media (max-width: 700px) {
+      .solo-escritorio { display: none; }
+      .intro__esquina { font-size: .62rem; }
+      .portada__foto { height: 64%; }
+      .portada__nombre { top: 20%; }
+      .tira { gap: .5rem; padding: .5rem; }
+      .tira > :nth-child(4) { display: none; }
+      .mosaico { grid-template-columns: 1fr; }
+      .baldosa--foto { min-height: 420px; }
+      .vitrina { grid-template-columns: 1fr; }
+      .vitrina > :first-child { grid-column: auto; }
+      .footer__contenido { justify-content: center; text-align: center; }
+    }
+
+    /* =========================================================
+       16. ACCESIBILIDAD: MOVIMIENTO REDUCIDO
+       ========================================================= */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; transition-delay: 0s !important; }
+      .js .revelar, .js .enfocar { opacity: 1; transform: none; filter: none; }
+      .js .telon { clip-path: none; }
+      .js .portada .portada__nombre, .js .portada .portada__foto, .js .portada .portada__lado, .js .portada .portada__pie { clip-path: none !important; animation: none !important; opacity: 1 !important; }
+      .js .portada .portada__foto { transform: translateX(-50%) !important; }
+      .auto-intro { display: none; }
+      .intro__escena, .tira { transform: none !important; }
+      .c3d { translate: 0 0 0 !important; opacity: 1 !important; }
+      .js .nota { opacity: 1; translate: 0 0; }
+      .cursor-maquina { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- ===================== DEFINICIONES SVG REUTILIZABLES =====================
+       Emblema y auto de la escudería propia "JR Racing" (diseño original, sin marcas reales). -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="gradCuerpo" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#B23A5A" /><stop offset=".55" stop-color="#8C1D3E" /><stop offset="1" stop-color="#5E0E26" />
+      </linearGradient>
+      <linearGradient id="gradAleron" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#8C1D3E" /><stop offset="1" stop-color="#C4607C" />
+      </linearGradient>
+    </defs>
+    <symbol id="emblema-jr" viewBox="0 0 40 40">
+      <!-- Emblema original de la escudería JR Racing -->
+      <path d="M20 2 L38 20 L20 38 L2 20 Z" fill="#1C1417" stroke="#D9C3A5" stroke-width="2.5" stroke-linejoin="round" />
+      <path d="M20 7.5 L32.5 20 L20 32.5 L7.5 20 Z" fill="none" stroke="#9B1B42" stroke-width="1.4" />
+      <text x="20" y="24.2" text-anchor="middle" font-family="Orbitron, sans-serif" font-weight="900" font-size="11" fill="#F7F1EA">JR</text>
+    </symbol>
+
+    <symbol id="auto-f1" viewBox="0 0 400 130">
+      <!-- Auto JR Racing #21: diseño original, sin marcas reales -->
+      <ellipse cx="205" cy="121" rx="186" ry="5" fill="rgba(0,0,0,.22)" />
+
+      <!-- Alerón trasero (dos planos + placa lateral + pilón + beam wing) -->
+      <rect x="40" y="32" width="6" height="52" fill="#1C1417" />
+      <rect x="12" y="15" width="42" height="8" rx="2" fill="url(#gradAleron)" />
+      <rect x="10" y="26" width="46" height="9" rx="2" fill="#1C1417" />
+      <path d="M12 33 H54" stroke="#D9C3A5" stroke-width="1.5" />
+      <path d="M8 12 L20 12 L24 80 L12 84 Z" fill="#1C1417" />
+      <path d="M10 16 L18 16 L20 40 L12 42 Z" fill="#9B1B42" />
+      <rect x="22" y="76" width="32" height="5" rx="1.5" fill="#1C1417" />
+
+      <!-- Difusor y fondo plano -->
+      <path d="M24 86 L54 86 L58 104 L28 104 Z" fill="#1C1417" />
+      <path d="M30 100 H374 V105 H30 Z" fill="#1C1417" />
+      <path d="M60 104 H370" stroke="#9B1B42" stroke-width="1.5" />
+
+      <!-- Chasis inferior en carbono -->
+      <path d="M48 98 C46 86 54 78 70 76 L130 74 L300 80 L382 92 L386 99 Z" fill="#1C1417" />
+
+      <!-- Carrocería principal roja: cubierta de motor, pontón y nariz -->
+      <path d="M52 82 C60 66 80 60 104 58 L150 56 C158 45 168 38 182 36 L204 34 C212 34 216 39 218 45 L234 47 C248 49 258 57 270 65 L332 75 C354 79 372 85 387 92 C391 94 389 98 383 98 L300 92 L130 87 L60 89 Z" fill="url(#gradCuerpo)" />
+
+      <!-- Aleta de tiburón y degradado de la cubierta de motor -->
+      <path d="M56 78 C72 62 112 50 166 46 L168 55 C124 58 88 66 62 82 Z" fill="#1C1417" opacity=".88" />
+      <path d="M70 74 C96 62 130 55 164 51" stroke="#D9C3A5" stroke-width="1.5" fill="none" />
+
+      <!-- Entrada de aire del pontón y undercut -->
+      <path d="M234 58 L250 61 L252 73 L234 73 Z" fill="#1C1417" />
+      <path d="M150 85 C190 81 240 81 292 87 L292 91 C240 87 190 87 150 91 Z" fill="rgba(0,0,0,.35)" />
+
+      <!-- Líneas de decoración: plata y rojo claro -->
+      <path d="M62 85 C140 81 240 81 384 94" stroke="#D9C3A5" stroke-width="2.5" fill="none" stroke-linecap="round" />
+      <path d="M150 57 C172 52 222 52 270 65" stroke="#E9D3D6" stroke-width="2" fill="none" opacity=".85" />
+      <path d="M274 70 L340 80" stroke="#F7F1EA" stroke-width="1.5" opacity=".6" />
+
+      <!-- Emblema y nombre de la escudería en el pontón -->
+      <use href="#emblema-jr" x="164" y="59" width="22" height="22" />
+      <text x="190" y="74.5" font-family="Orbitron, sans-serif" font-weight="900" font-size="7.5" letter-spacing="1" fill="#F7F1EA">RACING</text>
+
+      <!-- Toma de aire superior con cámara -->
+      <path d="M168 40 L176 22 C179 18 190 18 193 22 L197 36 Z" fill="#1C1417" />
+      <rect x="179" y="16" width="8" height="4" rx="1.5" fill="#D9C3A5" />
+
+      <!-- Cabina, piloto y halo -->
+      <path d="M198 45 L234 45 C240 45 244 49 246 55 L198 55 Z" fill="#111" />
+      <circle cx="215" cy="43" r="9" fill="#F7F1EA" />
+      <path d="M215 39 H224 A9 9 0 0 1 223 46 H215 Z" fill="#9B1B42" />
+      <path d="M207 38 A9 9 0 0 1 222 36" stroke="#D9C3A5" stroke-width="2" fill="none" />
+      <path d="M190 53 C196 35 238 33 254 55" stroke="#1C1417" stroke-width="4.5" fill="none" stroke-linecap="round" />
+      <path d="M244 44 L248 56" stroke="#1C1417" stroke-width="3.5" stroke-linecap="round" />
+      <rect x="252" y="50" width="11" height="4" rx="1.5" fill="#1C1417" />
+
+      <!-- Número en la nariz -->
+      <circle cx="342" cy="83" r="8" fill="#F7F1EA" />
+      <text x="342" y="86" text-anchor="middle" font-family="Orbitron, sans-serif" font-weight="900" font-size="8" fill="#1C1417">21</text>
+
+      <!-- Suspensiones -->
+      <g stroke="#1C1417" stroke-width="2.5" stroke-linecap="round">
+        <line x1="112" y1="82" x2="80" y2="94" /><line x1="112" y1="90" x2="80" y2="98" />
+        <line x1="298" y1="83" x2="316" y2="94" /><line x1="298" y1="90" x2="316" y2="98" />
+      </g>
+
+      <!-- Rueda trasera -->
+      <circle cx="78" cy="96" r="24" fill="#151515" />
+      <circle cx="78" cy="96" r="19.5" fill="none" stroke="#D9C3A5" stroke-width="1.4" />
+      <circle cx="78" cy="96" r="15" fill="#2A2A2A" stroke="#9B1B42" stroke-width="2" />
+      <circle cx="78" cy="96" r="12" fill="#E9D3D6" />
+      <g class="rueda-giro" stroke="#9B1B42" stroke-width="3" stroke-linecap="round">
+        <line x1="67" y1="96" x2="89" y2="96" />
+        <line x1="72.5" y1="86.5" x2="83.5" y2="105.5" />
+        <line x1="72.5" y1="105.5" x2="83.5" y2="86.5" />
+      </g>
+      <circle cx="78" cy="96" r="4" fill="#D9C3A5" />
+
+      <!-- Rueda delantera -->
+      <circle cx="318" cy="96" r="24" fill="#151515" />
+      <circle cx="318" cy="96" r="19.5" fill="none" stroke="#D9C3A5" stroke-width="1.4" />
+      <circle cx="318" cy="96" r="15" fill="#2A2A2A" stroke="#9B1B42" stroke-width="2" />
+      <circle cx="318" cy="96" r="12" fill="#E9D3D6" />
+      <g class="rueda-giro" stroke="#9B1B42" stroke-width="3" stroke-linecap="round">
+        <line x1="307" y1="96" x2="329" y2="96" />
+        <line x1="312.5" y1="86.5" x2="323.5" y2="105.5" />
+        <line x1="312.5" y1="105.5" x2="323.5" y2="86.5" />
+      </g>
+      <circle cx="318" cy="96" r="4" fill="#D9C3A5" />
+
+      <!-- Alerón delantero de tres elementos con placa lateral -->
+      <path d="M346 94 H394 V97 H343 Z" fill="#D9C3A5" />
+      <path d="M338 99 H396 V102 H334 Z" fill="#1C1417" />
+      <path d="M330 104 H398 V108 H326 Z" fill="url(#gradAleron)" />
+      <rect x="392" y="86" width="6" height="22" rx="1.5" fill="#1C1417" />
+    </symbol>
+  </svg>
+
+  <!-- ===================== INTRO 1: FIRMA "JR" DIBUJADA ===================== -->
+  <div class="firma" id="firma" role="status" aria-live="polite">
+    <svg viewBox="0 0 240 140" aria-hidden="true">
+      <path d="M34 32 C58 26 88 24 106 27" />
+      <path d="M76 29 C78 58 78 88 70 103 C62 118 40 119 34 105 C30 95 38 88 47 93" />
+      <path d="M124 110 C126 82 126 56 123 30 C154 20 184 28 182 52 C180 71 152 76 128 71 C150 81 166 97 184 111 C194 119 206 115 212 106" />
+      <path d="M28 128 C86 119 156 119 222 124" />
+    </svg>
+    <p class="firma__texto" aria-hidden="true">JULIETH ROJAS · BACKEND DEVELOPER</p>
+    <span class="sr-only">Cargando el portafolio de Julieth Rojas…</span>
+    <button class="firma__saltar" type="button" id="saltarIntro">Saltar intro</button>
+  </div>
+
+  <!-- ===================== ENCABEZADO ===================== -->
+  <header class="header">
+    <nav class="nav contenedor" aria-label="Navegación principal">
+      <a class="logo" href="#inicio" aria-label="Julieth Rojas, ir al inicio">
+        <svg class="logo__emblema" viewBox="0 0 40 40" aria-hidden="true"><use href="#emblema-jr" /></svg>
+        JR <small>Rojas</small>
+      </a>
+      <ul class="nav__links" id="menu">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#perfil">Sobre mí</a></li>
+        <li><a href="#habilidades">Stack</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#trayectoria">Recorrido</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <div class="nav__acciones">
+        <button class="icono-btn" type="button" id="botonTema" aria-pressed="false" aria-label="Activar modo oscuro">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+        <button class="icono-btn nav__toggle" type="button" id="botonMenu" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </nav>
+    <div class="pista-progreso" aria-hidden="true">
+      <div class="pista-progreso__estela"></div>
+      <span class="pista-progreso__meta"></span>
+      <svg class="pista-progreso__auto" viewBox="0 0 400 130"><use href="#auto-f1" /></svg>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ===================== 0. INTRO: ESCENA 3D CON TARJETAS FLOTANTES =====================
+         Cada tarjeta se ubica con variables: --x/--y (posición), --w (ancho), --z (profundidad),
+         --ry/--rz (giro), --d (velocidad de flotación) y --ap (retraso de aparición). -->
+    <section class="intro" id="intro" aria-label="Introducción">
+      <div class="intro__fija">
+        <div class="intro__escena" id="escena" aria-hidden="true">
+          <div class="c3d" style="--x:21%;--y:24%;--w:20vw;--z:-80px;--ry:18deg;--rz:-4deg;--d:7s;--ap:.1s">
+            <div class="c3d__in t-codigo"><div class="barra"><i></i><i></i><i></i></div><span class="a">@RestController</span>
+<span class="a">@RequestMapping</span>(<span class="s">"/api/mascotas"</span>)
+<span class="k">public class</span> MascotaController {
+  <span class="a">@GetMapping</span>
+  List&lt;Mascota&gt; listar() { … }
+}</div>
+          </div>
+          <div class="c3d" style="--x:79%;--y:21%;--w:17vw;--z:-240px;--ry:-20deg;--rz:3deg;--d:8s;--dl:-2s;--ap:.25s">
+            <div class="c3d__in t-terminal">$ mvn spring-boot:run<br>Started VetcareApplication<br><span class="ok">BUILD SUCCESS</span></div>
+          </div>
+          <div class="c3d lejos" style="--x:50%;--y:12%;--w:15vw;--z:-480px;--rz:2deg;--d:9s;--ap:.4s">
+            <div class="c3d__in t-auto"><svg viewBox="0 0 400 130"><use href="#auto-f1" /></svg>JR RACING · #21</div>
+          </div>
+          <div class="c3d" style="--x:84%;--y:63%;--w:16vw;--z:60px;--ry:-24deg;--rz:-3deg;--d:6.5s;--dl:-1s;--ap:.2s">
+            <div class="c3d__in t-crema"><b>AUTHORIZATION</b>Bearer <span class="jwt1">eyJhbGciOi</span>.<span class="jwt2">eyJzdWIiOi</span>.<span class="jwt3">SflKxwRJ</span></div>
+          </div>
+          <div class="c3d" style="--x:16%;--y:68%;--w:17vw;--z:40px;--ry:22deg;--rz:3deg;--d:7.5s;--dl:-3s;--ap:.3s">
+            <div class="c3d__in t-blanca"><table><tr><th>id</th><th>mascota</th><th>especie</th></tr><tr><td>1</td><td>Luna</td><td>GATO</td></tr><tr><td>2</td><td>Max</td><td>PERRO</td></tr><tr><td>3</td><td>Kira</td><td>PERRO</td></tr></table></div>
+          </div>
+          <div class="c3d" style="--x:34%;--y:85%;--w:12vw;--z:-200px;--rz:-6deg;--d:8.5s;--ap:.5s">
+            <div class="c3d__in t-oscura">GET /api/mascotas<span class="estado">200 OK</span>application/json</div>
+          </div>
+          <div class="c3d" style="--x:66%;--y:86%;--w:12vw;--z:-120px;--rz:5deg;--d:7s;--dl:-4s;--ap:.35s">
+            <div class="c3d__in t-vinocard"><i class="fa-solid fa-paw"></i><strong>VetCare</strong>API REST</div>
+          </div>
+          <div class="c3d lejos solo-escritorio" style="--x:8%;--y:40%;--w:11vw;--z:-520px;--rz:-8deg;--d:9.5s;--ap:.6s">
+            <div class="c3d__in t-crema" style="text-align:center"><i class="fa-solid fa-graduation-cap" style="font-size:2.2em;color:#9B1B42"></i><b style="margin-top:.5em">CAMPUSTECH HUB</b></div>
+          </div>
+          <div class="c3d lejos solo-escritorio" style="--x:92%;--y:40%;--w:8vw;--z:-400px;--rz:6deg;--d:8s;--dl:-2s;--ap:.55s">
+            <div class="c3d__in t-icono"><i class="devicon-java-plain"></i>Java 21</div>
+          </div>
+          <div class="c3d lejos solo-escritorio" style="--x:66%;--y:7%;--w:8vw;--z:-680px;--rz:-4deg;--d:10s;--ap:.7s">
+            <div class="c3d__in t-icono"><i class="devicon-spring-original"></i>Spring</div>
+          </div>
+          <div class="c3d lejos solo-escritorio" style="--x:31%;--y:8%;--w:8vw;--z:-620px;--rz:8deg;--d:9s;--dl:-3s;--ap:.65s">
+            <div class="c3d__in t-bandera"></div>
+          </div>
+          <div class="c3d solo-escritorio" style="--x:5%;--y:88%;--w:10vw;--z:-300px;--rz:7deg;--d:7s;--dl:-1s;--ap:.45s">
+            <div class="c3d__in t-nota">📍 Colombia<br>Backend Junior</div>
+          </div>
+        </div>
+
+        <svg class="intro__emblema" viewBox="0 0 40 40" aria-hidden="true"><use href="#emblema-jr" /></svg>
+        <p class="intro__titulo intro__titulo--1" id="frase1" aria-label="Todo gran sistema nace en una línea de código."></p>
+        <p class="intro__titulo intro__titulo--2" aria-hidden="true">JAVA, SPRING BOOT<br><em>y</em> MUCHA VELOCIDAD.</p>
+        <p class="intro__esquina intro__esquina--izq" aria-hidden="true">JULIETH ROJAS<br>BACKEND DEVELOPER JAVA</p>
+        <p class="intro__esquina intro__esquina--der" aria-hidden="true">SCROLL</p>
+      </div>
+    </section>
+
+    <!-- La portada se queda fija y la franja vino sube encima de ella -->
+    <div class="pila">
+      <!-- ===================== 1. PORTADA ===================== -->
+      <section class="portada" id="inicio" aria-labelledby="nombre">
+        <h1 class="portada__nombre" id="nombre">
+          Julieth
+          <span class="apellido">Tatiana Rojas Hurtado</span>
+        </h1>
+        <svg class="auto-intro" viewBox="0 0 400 130" aria-hidden="true"><use href="#auto-f1" /></svg>
+
+        <!-- Tu foto sin fondo. Para cambiarla, reemplaza el archivo img/julieth.webp -->
+        <img class="portada__foto" src="img/julieth.webp" alt="Julieth Rojas sonriendo, sentada frente a un escritorio" width="1000" height="1065" />
+
+        <p class="portada__lado portada__lado--izq">Backend<br>Developer<b>Java</b></p>
+        <p class="portada__lado portada__lado--der">Portafolio<br>Colombia<b>2026</b></p>
+
+        <div class="portada__pie">
+          <p class="pildora" style="margin:0 auto"><span class="punto-vivo" aria-hidden="true"></span> Disponible · Backend Junior</p>
+          <span style="flex-basis:100%;height:0" aria-hidden="true"></span>
+          <a class="btn btn-vino" href="#proyectos"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i> Ver proyectos</a>
+          <a class="btn btn-claro" href="#contacto"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Contáctame</a>
+        </div>
+      </section>
+
+      <!-- ===================== 2. FRANJA VINO: MANIFIESTO ===================== -->
+      <section class="manifiesto" id="manifiesto" aria-labelledby="titulo-manifiesto">
+        <div class="contenedor">
+          <h2 class="manifiesto__titulo revelar" id="titulo-manifiesto">
+            <span class="linea">Código <span class="script">limpio,</span></span>
+            <span class="linea"><span class="script">para</span> APIs que responden</span>
+          </h2>
+
+          <div class="manifiesto__fila">
+            <div class="tira" aria-hidden="true">
+              <div class="tira__foto"><img src="img/julieth.webp" alt="" loading="lazy" /></div>
+              <div class="t-codigo"><span class="a">@Service</span>
+<span class="k">public class</span>
+  CitaService {
+  <span class="s">// el total se calcula
+  // en el backend</span>
+}</div>
+              <div class="t-terminal">$ mvn test<br><br><span class="ok">BUILD SUCCESS</span></div>
+              <div class="t-auto"><svg viewBox="0 0 400 130"><use href="#auto-f1" /></svg>#21</div>
+            </div>
+
+            <div class="manifiesto__texto revelar" style="--retraso:.15s">
+              <span class="etiqueta">Backend Developer · Java</span>
+              <p>Soy Julieth, desarrolladora backend en formación desde Colombia. Me gusta construir lo que no se ve pero hace que todo funcione: APIs REST con <strong>Java 21 y Spring Boot</strong>, seguras con <strong>JWT</strong>, con datos en <strong>MySQL</strong> y documentadas con <strong>Swagger</strong>.</p>
+              <p>Busco mi primera oportunidad como Backend Developer Junior para seguir acelerando junto a un buen equipo.</p>
+              <p class="firma-txt" aria-hidden="true">Julieth Rojas</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================== 3. CONOCE A JULIETH ===================== -->
+    <section class="seccion" id="perfil" aria-labelledby="titulo-perfil">
+      <div class="contenedor">
+        <div class="conoce__cabeza">
+          <h2 class="titulo-ed revelar" id="titulo-perfil">Conoce a<br><span class="script">Julieth</span></h2>
+          <div class="revelar" style="--retraso:.12s">
+            <p>Estoy terminando el <strong>Bootcamp de Desarrollo Web Backend Java</strong> y tengo un <strong>contrato de prácticas remotas en Lean Tech</strong>, división de Lean Solutions Group. Me gusta el código ordenado, el trabajo en equipo y aprender algo nuevo en cada vuelta.</p>
+            <span class="etiqueta conoce__rol">Backend Developer Java · En formación</span>
+          </div>
+        </div>
+
+        <div class="mosaico">
+          <div class="baldosa baldosa--foto telon">
+            <img src="img/julieth.webp" alt="Retrato de Julieth Rojas" loading="lazy" />
+          </div>
+          <div class="baldosa baldosa--ficha telon" style="--retraso:.12s">
+            <span class="baldosa__num" aria-hidden="true">21</span>
+            <dl>
+              <div><dt>PAÍS</dt><dd>Colombia 🇨🇴</dd></div>
+              <div><dt>ROL</dt><dd>Backend Developer Java (en formación)</dd></div>
+              <div><dt>ENFOQUE</dt><dd>APIs REST, seguridad con JWT y bases de datos</dd></div>
+              <div><dt>OBJETIVO</dt><dd>Backend Developer Junior (Java)</dd></div>
+            </dl>
+          </div>
+          <div class="baldosa baldosa--rosa telon" style="--retraso:.24s">
+            <span class="script">Idiomas</span>
+            <p class="grande">Español<br><small style="font-size:.5em;font-weight:500">nativo</small></p>
+            <p class="grande">Inglés<br><small style="font-size:.5em;font-weight:500">intermedio · B1</small></p>
+          </div>
+          <div class="baldosa baldosa--auto telon" style="--retraso:.36s">
+            <span class="etiqueta" style="color:var(--champagne)">Escudería</span>
+            <svg viewBox="0 0 400 130" aria-hidden="true"><use href="#auto-f1" /></svg>
+            <div><p class="serif" style="margin:0">JR Racing · #21</p><small>Velocidad, precisión y trabajo en equipo… también en el código.</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. MI STACK ===================== -->
+    <section class="seccion" id="habilidades" aria-labelledby="titulo-stack" style="background:var(--surface)">
+      <div class="contenedor centro">
+        <h2 class="titulo-ed revelar" id="titulo-stack">Mi <span class="script">stack</span></h2>
+        <p class="revelar" style="--retraso:.1s">Las herramientas con las que armo y pongo a punto cada backend.</p>
+        <!-- Para cambiar un nivel, edita el texto del <span> -->
+        <ul class="muro">
+          <li class="revelar"><i class="devicon-java-plain" aria-hidden="true"></i><h3>Java 21</h3><span>Ritmo sólido</span></li>
+          <li class="revelar" style="--retraso:.05s"><i class="devicon-spring-original" aria-hidden="true"></i><h3>Spring Boot</h3><span>Ritmo sólido</span></li>
+          <li class="revelar" style="--retraso:.1s"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><h3>Spring Security + JWT</h3><span>Acelerando</span></li>
+          <li class="revelar" style="--retraso:.15s"><i class="devicon-hibernate-plain" aria-hidden="true"></i><h3>JPA / Hibernate</h3><span>Acelerando</span></li>
+          <li class="revelar" style="--retraso:.2s"><i class="devicon-mysql-original" aria-hidden="true"></i><h3>MySQL</h3><span>Ritmo sólido</span></li>
+          <li class="revelar" style="--retraso:.25s"><i class="devicon-maven-plain" aria-hidden="true"></i><h3>Maven</h3><span>Acelerando</span></li>
+          <li class="revelar" style="--retraso:.3s"><i class="fa-solid fa-plug" aria-hidden="true"></i><h3>APIs REST</h3><span>Ritmo sólido</span></li>
+          <li class="revelar" style="--retraso:.35s"><i class="devicon-swagger-plain" aria-hidden="true"></i><h3>Swagger / OpenAPI</h3><span>Acelerando</span></li>
+          <li class="revelar" style="--retraso:.4s"><i class="devicon-github-original" aria-hidden="true"></i><h3>Git y GitHub</h3><span>Ritmo sólido</span></li>
+          <li class="revelar" style="--retraso:.45s"><i class="devicon-html5-plain" aria-hidden="true"></i><h3>HTML</h3><span>Ritmo sólido</span></li>
+          <li class="revelar" style="--retraso:.5s"><i class="devicon-css3-plain" aria-hidden="true"></i><h3>CSS</h3><span>Acelerando</span></li>
+          <li class="revelar" style="--retraso:.55s"><i class="devicon-javascript-plain" aria-hidden="true"></i><h3>JavaScript</h3><span>Acelerando</span></li>
+        </ul>
+        <p class="leyenda">🏁 <strong>Ritmo sólido:</strong> lo uso con confianza en proyectos · <strong>Acelerando:</strong> lo aplico y sigo profundizando.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 5. TABLERO: LO QUE TRAIGO ===================== -->
+    <section class="seccion" aria-labelledby="titulo-traigo">
+      <div class="contenedor centro">
+        <h2 class="titulo-ed revelar" id="titulo-traigo">Lo que <span class="script">traigo</span><br>a tu equipo</h2>
+        <div class="tablero revelar" id="tablero">
+          <img class="tablero__foto" src="img/julieth.webp" alt="" loading="lazy" />
+          <!-- Notas: --x/--y posición, --r giro, --dx desde dónde entran, --ap retraso -->
+          <ul class="tablero__notas">
+            <li class="nota" style="--x:4%;--y:8%;--r:-3deg;--dx:-60px;--ap:.1s"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span><strong>Bootcamp Backend Java</strong>Formación intensiva en Java 21, Spring Boot, JWT, JPA y MySQL.</span></li>
+            <li class="nota" style="--x:6%;--y:40%;--r:2deg;--dx:-60px;--ap:.3s"><i class="fa-solid fa-briefcase" aria-hidden="true"></i><span><strong>Prácticas en Lean Tech</strong>Contrato de prácticas remotas (Lean Solutions Group).</span></li>
+            <li class="nota" style="--x:3%;--y:72%;--r:-2deg;--dx:-60px;--ap:.5s"><i class="fa-brands fa-github" aria-hidden="true"></i><span><strong>35 repositorios públicos</strong>APIs, bases de datos, automatizaciones y frontend.</span></li>
+            <li class="nota" style="--x:70%;--y:7%;--r:3deg;--dx:60px;--ap:.2s"><i class="fa-solid fa-paw" aria-hidden="true"></i><span><strong>VetCare</strong>API con 5 entidades, reglas de negocio y Swagger.</span></li>
+            <li class="nota" style="--x:72%;--y:39%;--r:-2deg;--dx:60px;--ap:.4s"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span><strong>CampusTech Hub</strong>API con JWT; mi módulo: talleres y errores globales.</span></li>
+            <li class="nota" style="--x:69%;--y:71%;--r:2deg;--dx:60px;--ap:.6s"><i class="fa-solid fa-language" aria-hidden="true"></i><span><strong>Español nativo · Inglés B1</strong>Desde Colombia 🇨🇴, lista para sumarme a un equipo.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 6. PROYECTOS ===================== -->
+    <section class="seccion" id="proyectos" aria-labelledby="titulo-proyectos" style="background:var(--surface)">
+      <div class="contenedor">
+        <div class="centro">
+          <h2 class="titulo-ed revelar" id="titulo-proyectos">Mis <span class="script">proyectos</span></h2>
+          <p class="revelar" style="--retraso:.1s">Carreras que ya corrí: proyectos reales construidos durante mi formación.</p>
+        </div>
+
+        <!-- Proyecto 1: VetCare -->
+        <article class="proyecto">
+          <div class="proyecto__cabeza revelar">
+            <span class="gp">GP 01 · PROYECTO INDIVIDUAL</span>
+            <h3>VetCare <span class="script">Api Rest</span></h3>
+          </div>
+          <div class="vitrina">
+            <div class="navegador enfocar" aria-label="Vista de la documentación Swagger de VetCare" role="img">
+              <div class="navegador__barra" aria-hidden="true"><i></i><i></i><i></i><span>localhost:8080/swagger-ui.html</span></div>
+              <div class="navegador__cuerpo" aria-hidden="true">
+                <h4>VetCare API</h4>
+                <div class="endpoint get"><b>GET</b>/api/propietarios</div>
+                <div class="endpoint post"><b>POST</b>/api/mascotas</div>
+                <div class="endpoint get"><b>GET</b>/api/mascotas/propietario/{id}</div>
+                <div class="endpoint put"><b>PUT</b>/api/veterinarios/{id}</div>
+                <div class="endpoint delete"><b>DELETE</b>/api/servicios/{id}</div>
+              </div>
+            </div>
+            <div class="telefono enfocar" style="--retraso:.15s" role="img" aria-label="Respuesta de error 404 de la API en formato JSON">
+              <div class="telefono__pantalla" aria-hidden="true">
+                <p class="titulo-tel">Manejo de errores</p>
+                <span class="codigo-http c404">404</span>
+                <div class="json">{
+  <span class="k">"status"</span>: <span class="n">404</span>,
+  <span class="k">"mensaje"</span>: <span class="v">"Mascota no encontrada con id 9"</span>,
+  <span class="k">"fecha"</span>: <span class="v">"2026-12-01T10:15:30"</span>
+}</div>
+              </div>
+            </div>
+            <div class="ficha-tec enfocar" style="--retraso:.3s">
+              <h4>Modelo de datos</h4>
+              <ul>
+                <li>Propietario → Mascotas <span>1 : N</span></li>
+                <li>Mascota → Citas <span>1 : N</span></li>
+                <li>Veterinario → Citas <span>1 : N</span></li>
+                <li>Cita ↔ Servicios <span>N : M</span></li>
+                <li>Total de la cita <span>calculado en el backend</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="proyecto__info">
+            <div class="revelar">
+              <p>API REST para administrar una clínica veterinaria: registro de propietarios, mascotas, veterinarios y servicios, y agendamiento de citas con cálculo automático del total.</p>
+              <p>Incluye reglas de negocio como no crear citas en el pasado, agendar solo con veterinarios activos y responder 404 cuando un registro no existe. Documentada con Swagger.</p>
+            </div>
+            <div class="revelar" style="--retraso:.12s">
+              <ul class="etiquetas" aria-label="Tecnologías de VetCare">
+                <li>Java 21</li><li>Spring Boot 3</li><li>Spring Data JPA</li><li>MySQL 8</li><li>Bean Validation</li><li>Swagger</li>
+              </ul>
+              <a class="btn btn-vino" href="https://github.com/juliethrojas755-beep/vetcare" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> Ver código <span class="sr-only">de VetCare en GitHub (se abre en una pestaña nueva)</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyecto 2: CampusTech Hub -->
+        <article class="proyecto">
+          <div class="proyecto__cabeza revelar">
+            <span class="gp">GP 02 · PROYECTO EN EQUIPO DE 3 PERSONAS</span>
+            <h3>CampusTech <span class="script">Hub</span></h3>
+          </div>
+          <div class="vitrina">
+            <div class="ficha-tec enfocar">
+              <h4>Arquitectura</h4>
+              <div class="arquitectura">
+                <div>Frontend · HTML, CSS y JavaScript</div>
+                <p class="flecha">⇅ HTTP + JSON · Bearer JWT</p>
+                <div>API REST · Spring Boot 3 · Java 21</div>
+                <p class="flecha">⇅ JPA / Hibernate</p>
+                <div>MySQL 8 · users · workshops · enrollments</div>
+              </div>
+            </div>
+            <div class="telefono enfocar" style="--retraso:.15s" role="img" aria-label="Respuesta de la API al iniciar sesión, con un token JWT">
+              <div class="telefono__pantalla" aria-hidden="true">
+                <p class="titulo-tel">POST /api/auth/login</p>
+                <span class="codigo-http c200">200 OK</span>
+                <div class="json">{
+  <span class="k">"token"</span>: <span class="v">"eyJhbGciOiJIUzI1NiJ9…"</span>
+}</div>
+                <p class="titulo-tel" style="margin-top:1.2rem">Taller sin cupos</p>
+                <span class="codigo-http c409">409 Conflict</span>
+              </div>
+            </div>
+            <div class="navegador enfocar" style="--retraso:.3s" role="img" aria-label="Fragmento de código del manejador global de errores">
+              <div class="navegador__barra" aria-hidden="true"><i></i><i></i><i></i><span>GlobalExceptionHandler.java</span></div>
+              <div class="navegador__cuerpo t-codigo" aria-hidden="true" style="border-radius:0;font-size:.74rem"><span class="a">@RestControllerAdvice</span>
+<span class="k">public class</span> GlobalExceptionHandler {
+
+  <span class="a">@ExceptionHandler</span>(…)
+  ResponseEntity&lt;…&gt; manejar(…) {
+    <span class="s">// respuesta de error uniforme</span>
+  }
+}</div>
+            </div>
+          </div>
+          <div class="proyecto__info">
+            <div class="revelar">
+              <p>Plataforma para publicar talleres y mentorías técnicas e inscribirse en ellos. Arquitectura cliente-servidor desacoplada: API REST sin sesión (stateless) autenticada con JWT y un cliente web en JavaScript puro.</p>
+              <p class="aporte"><strong>Mi aporte:</strong> el módulo de talleres y el manejo global de errores de la API.</p>
+            </div>
+            <div class="revelar" style="--retraso:.12s">
+              <ul class="etiquetas" aria-label="Tecnologías de CampusTech Hub">
+                <li>Java 21</li><li>Spring Boot 3</li><li>Spring Security + JWT</li><li>MySQL 8</li><li>Swagger</li><li>JavaScript</li>
+              </ul>
+              <a class="btn btn-vino" href="https://github.com/juliethrojas755-beep/CampusTech-Hub" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> Ver código <span class="sr-only">de CampusTech Hub en GitHub (se abre en una pestaña nueva)</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== 7. MI RECORRIDO ===================== -->
+    <section class="seccion" id="trayectoria" aria-labelledby="titulo-recorrido">
+      <div class="contenedor centro">
+        <h2 class="titulo-ed revelar" id="titulo-recorrido">Mi <span class="script">recorrido</span></h2>
+        <ol class="recorrido" id="recorrido">
+          <li class="recorrido__linea" aria-hidden="true"></li>
+          <li class="recorrido__auto" aria-hidden="true"><svg viewBox="0 0 400 130"><use href="#auto-f1" /></svg></li>
+          <li class="paso">
+            <span class="paso__punto" aria-hidden="true"></span>
+            <div class="paso__tarjeta revelar">
+              <span class="etiqueta">Vuelta 01 · 2026</span>
+              <h3>Bootcamp Backend Java</h3>
+              <span class="script">Formación</span>
+              <p>Java 21, Spring Boot, Spring Security con JWT, JPA/Hibernate y MySQL. Aquí construí VetCare y CampusTech Hub.</p>
+            </div>
+          </li>
+          <li class="paso">
+            <span class="paso__punto" aria-hidden="true"></span>
+            <div class="paso__tarjeta revelar">
+              <span class="etiqueta">Vuelta 02 · Remoto</span>
+              <h3>Practicante · Lean Tech</h3>
+              <span class="script">Experiencia</span>
+              <p>Contrato de prácticas remotas en Lean Tech, división de Lean Solutions Group, para aplicar lo aprendido con equipos y procesos reales.</p>
+            </div>
+          </li>
+          <li class="paso">
+            <span class="paso__punto meta" aria-hidden="true"></span>
+            <div class="paso__tarjeta revelar">
+              <span class="etiqueta">Próxima meta 🏁</span>
+              <h3>Backend Developer Junior</h3>
+              <span class="script">Buscando equipo</span>
+              <p>Sumarme a un equipo donde pueda construir APIs robustas, aprender buenas prácticas y aportar desde el primer día.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== 8. CONTACTO + FOOTER ===================== -->
+    <section class="contacto" id="contacto" aria-labelledby="titulo-contacto">
+      <div class="contenedor">
+        <h2 class="contacto__titulo revelar" id="titulo-contacto"><span class="script">¿Hablamos?</span>Construyamos algo</h2>
+        <p class="revelar" style="--retraso:.1s">Estoy buscando mi primera oportunidad como Backend Developer Junior (Java). Si tu equipo necesita a alguien con ganas de acelerar, escríbeme.</p>
+        <div class="contacto__botones revelar" style="--retraso:.2s">
+          <a class="btn btn-claro" href="mailto:juliethrojas755@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i> juliethrojas755@gmail.com</a>
+          <a class="btn btn-fantasma" href="https://linkedin.com/in/julieth-tatiana-rojas-hurtado-1b2565428" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn <span class="sr-only">(se abre en una pestaña nueva)</span></a>
+          <a class="btn btn-fantasma" href="https://github.com/juliethrojas755-beep" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub <span class="sr-only">(se abre en una pestaña nueva)</span></a>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <div class="footer__bandera" aria-hidden="true"></div>
+        <div class="footer__contenido contenedor">
+          <p>Hecho con ❤️ y Java por Julieth Rojas — 2026</p>
+          <div class="footer__redes">
+            <a class="icono-btn" href="https://github.com/juliethrojas755-beep" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Julieth Rojas"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+            <a class="icono-btn" href="https://linkedin.com/in/julieth-tatiana-rojas-hurtado-1b2565428" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Julieth Rojas"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+            <a class="icono-btn" href="#inicio" aria-label="Volver al inicio"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      var raiz = document.documentElement;
+      var cuerpo = document.body;
+      var movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function leer(almacen, clave) { try { return window[almacen].getItem(clave); } catch (e) { return null; } }
+      function guardar(almacen, clave, valor) { try { window[almacen].setItem(clave, valor); } catch (e) {} }
+      function limitar(v) { return Math.min(Math.max(v, 0), 1); }
+
+      /* ---------- 1. Intro: firma dibujada + escena 3D ---------- */
+      var firma = document.getElementById('firma');
+      var intro = document.getElementById('intro');
+      var escena = document.getElementById('escena');
+      var frase1 = document.getElementById('frase1');
+      var portada = document.getElementById('inicio');
+      var temporizadores = [];
+      var escenaIniciada = false;
+
+      // Escribe la frase letra por letra, como máquina de escribir
+      function escribirFrase(alTerminar) {
+        var partes = [
+          { texto: 'TODO GRAN SISTEMA' }, { salto: true },
+          { texto: 'nace en', cursiva: true }, { texto: ' UNA LÍNEA DE CÓDIGO.' }
+        ];
+        if (movimientoReducido) {
+          frase1.innerHTML = '<span aria-hidden="true">TODO GRAN SISTEMA<br><em>nace en</em> UNA LÍNEA DE CÓDIGO.</span>';
+          alTerminar(); return;
+        }
+        frase1.innerHTML = '';
+        var contenedor = document.createElement('span');
+        contenedor.setAttribute('aria-hidden', 'true');
+        var cursor = document.createElement('span');
+        cursor.className = 'cursor-maquina';
+        cursor.setAttribute('aria-hidden', 'true');
+        frase1.appendChild(contenedor);
+        frase1.appendChild(cursor);
+
+        var i = 0, j = 0, nodo = null;
+        (function paso() {
+          if (i >= partes.length) { setTimeout(alTerminar, 300); return; }
+          var parte = partes[i];
+          if (parte.salto) { contenedor.appendChild(document.createElement('br')); i++; return setTimeout(paso, 120); }
+          if (!nodo) { nodo = document.createElement(parte.cursiva ? 'em' : 'span'); contenedor.appendChild(nodo); }
+          nodo.textContent += parte.texto.charAt(j++);
+          if (j >= parte.texto.length) { i++; j = 0; nodo = null; }
+          setTimeout(paso, 45 + Math.random() * 45);
+        })();
+      }
+
+      function mostrarNav() { cuerpo.classList.add('nav-visible'); }
+
+      function iniciarEscena() {
+        if (escenaIniciada) return;
+        escenaIniciada = true;
+        temporizadores.forEach(clearTimeout);
+        cuerpo.classList.remove('cargando');
+        if (firma) {
+          firma.classList.add('oculto');
+          setTimeout(function () { if (firma && firma.parentNode) firma.parentNode.removeChild(firma); }, 900);
+        }
+        requestAnimationFrame(function () { cuerpo.classList.add('escena-lista'); });
+        setTimeout(function () { escribirFrase(mostrarNav); }, movimientoReducido ? 0 : 700);
+      }
+
+      // La firma se muestra una vez por visita (y nunca con movimiento reducido)
+      var yaVisto = leer('sessionStorage', 'introVista') === '1';
+      if (!firma || movimientoReducido || yaVisto || window.scrollY > 50) {
+        if (firma) firma.parentNode.removeChild(firma);
+        firma = null;
+        iniciarEscena();
+      } else {
+        guardar('sessionStorage', 'introVista', '1');
+        cuerpo.classList.add('cargando');
+        var trazos = firma.querySelectorAll('path');
+        var tiempos = [380, 650, 950, 520];
+        var inicio = 250;
+        trazos.forEach(function (trazo, k) {
+          var largo = trazo.getTotalLength();
+          trazo.style.strokeDasharray = largo;
+          trazo.style.strokeDashoffset = largo;
+          temporizadores.push(setTimeout(function () {
+            trazo.style.transition = 'stroke-dashoffset ' + tiempos[k] + 'ms cubic-bezier(.6,.05,.4,1)';
+            trazo.style.strokeDashoffset = '0';
+          }, inicio));
+          inicio += tiempos[k] - 60;
+        });
+        temporizadores.push(setTimeout(function () { firma.querySelector('.firma__texto').classList.add('visible'); }, inicio));
+        temporizadores.push(setTimeout(iniciarEscena, inicio + 1000));
+        document.getElementById('saltarIntro').addEventListener('click', iniciarEscena);
+        document.addEventListener('keydown', function alPresionar(e) {
+          if (e.key === 'Escape') { iniciarEscena(); document.removeEventListener('keydown', alPresionar); }
+        });
+      }
+
+      // Las tarjetas siguen suavemente al mouse
+      if (!movimientoReducido && window.matchMedia('(pointer: fine)').matches) {
+        intro.addEventListener('pointermove', function (e) {
+          escena.style.setProperty('--mx', ((e.clientX / window.innerWidth) - .5) * 2);
+          escena.style.setProperty('--my', ((e.clientY / window.innerHeight) - .5) * 2);
+        });
+      }
+
+      /* ---------- 2. Efectos ligados al scroll ---------- */
+      var manifiesto = document.getElementById('manifiesto');
+      var recorrido = document.getElementById('recorrido');
+
+      function progresoDe(el, inicioVista, finVista) {
+        // 0 cuando el elemento entra por abajo, 1 cuando sale por arriba (ajustable)
+        var r = el.getBoundingClientRect(), vh = window.innerHeight;
+        return limitar((vh * inicioVista - r.top) / (r.height + vh * (inicioVista - finVista)));
+      }
+
+      function actualizarScroll() {
+        // Barra de progreso general
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        raiz.style.setProperty('--p', (max > 0 ? limitar(window.scrollY / max) : 0).toFixed(4));
+
+        // Intro: acerca las tarjetas y cambia la frase
+        var rect = intro.getBoundingClientRect();
+        var ip = limitar(-rect.top / (intro.offsetHeight - window.innerHeight));
+        intro.style.setProperty('--ip', ip.toFixed(4));
+        cuerpo.classList.toggle('en-intro', portada.getBoundingClientRect().top > 80);
+        if (window.scrollY > 30) mostrarNav();
+
+        // Franja vino: la tira de tarjetas se desliza de lado
+        manifiesto.style.setProperty('--mp', progresoDe(manifiesto, 1, 0).toFixed(4));
+
+        // Recorrido: la línea se llena y el mini auto baja
+        recorrido.style.setProperty('--rp', progresoDe(recorrido, .6, .4).toFixed(4));
+      }
+      var pendiente = false;
+      window.addEventListener('scroll', function () {
+        if (!pendiente) { pendiente = true; requestAnimationFrame(function () { actualizarScroll(); pendiente = false; }); }
+      }, { passive: true });
+      window.addEventListener('resize', actualizarScroll);
+      actualizarScroll();
+
+      /* ---------- 3. Portada: el auto cruza y revela el nombre al entrar en pantalla ---------- */
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entradas, obs) {
+          entradas.forEach(function (en) { if (en.isIntersecting) { portada.classList.add('en-pista'); obs.disconnect(); } });
+        }, { threshold: 0.45 }).observe(portada);
+      } else {
+        portada.classList.add('en-pista');
+      }
+
+      /* ---------- 4. Apariciones al hacer scroll (revelar, telón, enfocar, tablero) ---------- */
+      var animables = document.querySelectorAll('.revelar, .telon, .enfocar');
+      if ('IntersectionObserver' in window && !movimientoReducido) {
+        var observador = new IntersectionObserver(function (entradas) {
+          entradas.forEach(function (en) {
+            if (en.isIntersecting) {
+              en.target.classList.add('visible');
+              if (en.target.classList.contains('grupo-telon')) en.target.querySelectorAll('.telon').forEach(function (t) { t.classList.add('visible'); });
+              observador.unobserve(en.target);
+            }
+          });
+        }, { threshold: 0.18, rootMargin: '0px 0px -40px 0px' });
+        animables.forEach(function (el) {
+          if (el.classList.contains('telon')) {
+            var padre = el.parentElement;
+            if (!padre.dataset.observado) { padre.dataset.observado = '1'; padre.classList.add('grupo-telon'); observador.observe(padre); }
+          } else { observador.observe(el); }
+        });
+      } else {
+        animables.forEach(function (el) { el.classList.add('visible'); });
+      }
+
+      /* ---------- 5. Modo oscuro ---------- */
+      var botonTema = document.getElementById('botonTema');
+      function pintarBotonTema() {
+        var oscuro = raiz.getAttribute('data-theme') === 'dark';
+        botonTema.setAttribute('aria-pressed', String(oscuro));
+        botonTema.setAttribute('aria-label', oscuro ? 'Activar modo claro' : 'Activar modo oscuro');
+        botonTema.innerHTML = oscuro ? '<i class="fa-solid fa-sun" aria-hidden="true"></i>' : '<i class="fa-solid fa-moon" aria-hidden="true"></i>';
+      }
+      botonTema.addEventListener('click', function () {
+        var nuevo = raiz.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        raiz.setAttribute('data-theme', nuevo);
+        guardar('localStorage', 'tema', nuevo);
+        pintarBotonTema();
+      });
+      pintarBotonTema();
+
+      /* ---------- 6. Menú hamburguesa ---------- */
+      var botonMenu = document.getElementById('botonMenu');
+      var menu = document.getElementById('menu');
+      function cerrarMenu() {
+        menu.classList.remove('abierto');
+        botonMenu.setAttribute('aria-expanded', 'false');
+        botonMenu.setAttribute('aria-label', 'Abrir menú');
+        botonMenu.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+      }
+      botonMenu.addEventListener('click', function () {
+        var abierto = menu.classList.toggle('abierto');
+        botonMenu.setAttribute('aria-expanded', String(abierto));
+        botonMenu.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+        botonMenu.innerHTML = abierto ? '<i class="fa-solid fa-xmark" aria-hidden="true"></i>' : '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+        if (abierto) { var primero = menu.querySelector('a'); if (primero) primero.focus(); }
+      });
+      menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', cerrarMenu); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('abierto')) { cerrarMenu(); botonMenu.focus(); } });
+      document.addEventListener('click', function (e) {
+        if (menu.classList.contains('abierto') && !menu.contains(e.target) && !botonMenu.contains(e.target)) cerrarMenu();
+      });
+
+      /* ---------- 7. Resaltar el enlace de la sección actual ---------- */
+      var enlaces = document.querySelectorAll('.nav__links a');
+      if ('IntersectionObserver' in window) {
+        var observaSecciones = new IntersectionObserver(function (entradas) {
+          entradas.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            var id = en.target.id === 'manifiesto' ? 'inicio' : en.target.id;
+            enlaces.forEach(function (a) {
+              var activo = a.getAttribute('href') === '#' + id;
+              a.classList.toggle('activo', activo);
+              if (activo) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+            });
+          });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        ['inicio', 'manifiesto', 'perfil', 'habilidades', 'proyectos', 'trayectoria', 'contacto'].forEach(function (id) {
+          var el = document.getElementById(id); if (el) observaSecciones.observe(el);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
